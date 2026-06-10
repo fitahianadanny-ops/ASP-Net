@@ -1,0 +1,24 @@
+@model GestionEmploiTemps.Models.Classe
+
+@{
+    ViewData["Title"] = "Détails de la classe";
+}
+
+<h1>Détails de la classe</h1>
+<div class="mb-3">
+    <dl class="row">
+        <dt class="col-sm-2">Parcours</dt>
+        <dd class="col-sm-10">@Model.Parcours</dd>
+
+        <dt class="col-sm-2">Mention</dt>
+        <dd class="col-sm-10">@Model.Mention</dd>
+
+        <dt class="col-sm-2">Niveau</dt>
+        <dd class="col-sm-10">@Model.Niveau</dd>
+
+        <dt class="col-sm-2">Cycle</dt>
+        <dd class="col-sm-10">@Model.Cycle</dd>
+    </dl>
+</div>
+<a asp-action="Edit" asp-route-id="@Model.ClasseId" class="btn btn-primary">Modifier</a>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

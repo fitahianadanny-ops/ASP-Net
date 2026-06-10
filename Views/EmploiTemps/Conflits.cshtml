@@ -1,0 +1,59 @@
+@model IReadOnlyList<ConflitViewModel>
+
+@{
+    ViewData["Title"] = "Conflits d'emploi du temps";
+}
+
+<h1>Conflits détectés</h1>
+<p class="text-muted">Chevauchements horaires impliquant la même classe, le même professeur ou la même salle.</p>
+
+<p>
+    <a class="btn btn-outline-secondary" asp-action="Index">Retour au menu</a>
+    <a class="btn btn-primary" asp-controller="Seances" asp-action="Index">Gérer les séances</a>
+</p>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-success">Aucun conflit détecté. L'emploi du temps est cohérent.</div>
+}
+else
+{
+    <div class="alert alert-warning">@Model.Count conflit(s) détecté(s).</div>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Séance A</th>
+                    <th>Séance B</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var conflit in Model)
+            {
+                <tr>
+                    <td><span class="badge bg-danger">@conflit.Type</span></td>
+                    <td>@conflit.Description</td>
+                    <td>
+                        @HorairesHelper.JourLabel(conflit.SeanceA.Jour)
+                        @HorairesHelper.FormatPlage(conflit.SeanceA.HeureDebut, conflit.SeanceA.HeureFin)<br />
+                        @conflit.SeanceA.Matiere?.CodeMatiere — @conflit.SeanceA.Prof?.NomProf
+                    </td>
+                    <td>
+                        @HorairesHelper.JourLabel(conflit.SeanceB.Jour)
+                        @HorairesHelper.FormatPlage(conflit.SeanceB.HeureDebut, conflit.SeanceB.HeureFin)<br />
+                        @conflit.SeanceB.Matiere?.CodeMatiere — @conflit.SeanceB.Prof?.NomProf
+                    </td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-secondary" asp-controller="Seances" asp-action="Edit" asp-route-id="@conflit.SeanceA.SeanceId">Modifier A</a>
+                        <a class="btn btn-sm btn-secondary" asp-controller="Seances" asp-action="Edit" asp-route-id="@conflit.SeanceB.SeanceId">Modifier B</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

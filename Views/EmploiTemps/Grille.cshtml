@@ -1,0 +1,156 @@
+@model EmploiTempsGridViewModel
+
+@{
+    ViewData["Title"] = Model.Titre;
+    var actionName = Model.VueType switch
+    {
+        "classe" => "ParClasse",
+        "prof" => "ParProf",
+        "salle" => "ParSalle",
+        "examen" => "ParExamen",
+        "examen-classe" => "ParExamenClasse",
+        _ => "VueGlobale"
+    };
+    var paramName = Model.VueType switch
+    {
+        "classe" => "classeId",
+        "prof" => "profId",
+        "salle" => "salleId",
+        "examen-classe" => "classeId",
+        _ => string.Empty
+    };
+    var imprimer = ViewData["Imprimer"] as bool? == true;
+}
+
+<div id="emploi-print-zone" class="@(imprimer ? "print-mode" : "")">
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3 no-print">
+    <div>
+        <h1 class="mb-1">@Model.Titre</h1>
+        @if (!string.IsNullOrWhiteSpace(Model.SousTitre))
+        {
+            <p class="text-muted mb-0">@Model.SousTitre</p>
+        }
+    </div>
+    <div class="text-nowrap">
+        <a class="btn btn-outline-secondary btn-sm" asp-action="Index">Menu emplois du temps</a>
+        <a class="btn btn-success btn-sm" asp-controller="Seances" asp-action="Create">Nouvelle séance</a>
+        @if ((Model.VueType == "classe" || Model.VueType == "examen-classe") && !string.IsNullOrEmpty(Model.FiltreValeur))
+        {
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Imprimer</button>
+        }
+        else
+        {
+            <button type="button" class="btn btn-outline-primary btn-sm" onclick="window.print()">Imprimer</button>
+        }
+    </div>
+</div>
+
+@if (imprimer || Model.VueType == "classe")
+{
+    <div class="print-header d-none d-print-block mb-3">
+        <h2 class="mb-0">LEMIT — Fianarantsoa</h2>
+        <p class="mb-0">@Model.Titre — @Model.SousTitre</p>
+        <p class="small text-muted">Imprimé le @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</p>
+    </div>
+}
+
+@if (Model.Options.Count > 0)
+{
+    <form method="get" asp-action="@actionName" class="row g-2 align-items-end mb-4 no-print">
+        <div class="col-md-6">
+            <label class="form-label">Filtrer</label>
+            <select name="@paramName" class="form-select" onchange="this.form.submit()">
+                <option value="">— Choisir —</option>
+                @foreach (var option in Model.Options)
+                {
+                    if (Model.FiltreValeur == option.Value)
+                    {
+                        <option value="@option.Value" selected="selected">@option.Label</option>
+                    }
+                    else
+                    {
+                        <option value="@option.Value">@option.Label</option>
+                    }
+                }
+            </select>
+        </div>
+    </form>
+}
+
+<div class="table-responsive emploi-grid-wrapper">
+    <table class="table table-bordered emploi-grid mb-0">
+        <thead class="table-light">
+            <tr>
+                <th class="emploi-time-col">Créneau</th>
+                @foreach (var jour in Model.Jours)
+                {
+                    <th>@HorairesHelper.JourLabel(jour)</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var (debut, fin) in Model.Creneaux)
+        {
+            <tr>
+                <th class="emploi-time-col">@HorairesHelper.FormatPlage(debut, fin)</th>
+                @foreach (var jour in Model.Jours)
+                {
+                    var cellules = Model.Cellules.GetValueOrDefault((jour, debut)) ?? [];
+                    <td class="emploi-cell @(cellules.Count > 0 ? "emploi-cell-filled" : "")">
+                        @if (cellules.Count == 0)
+                        {
+                            <span class="text-muted small">—</span>
+                        }
+                        else
+                        {
+                            @foreach (var seance in cellules)
+                            {
+                                <div class="emploi-seance-card">
+                                    <strong>@seance.Matiere?.CodeMatiere</strong>
+                                    <div class="small">@HorairesHelper.SeanceTypeLabel(seance.TypeSeance)</div>
+                                    @if (seance.TypeSeance == SeanceType.Conference && !string.IsNullOrWhiteSpace(seance.DescriptionConference))
+                                    {
+                                        <div class="small fst-italic">@seance.DescriptionConference</div>
+                                    }
+                                    @if (Model.VueType != "classe")
+                                    {
+                                        <div class="small">@HorairesHelper.ClasseLabel(seance.Classe)</div>
+                                    }
+                                    @if (Model.VueType != "prof")
+                                    {
+                                        <div class="small">@seance.Prof?.NomProf</div>
+                                    }
+                                    @if (Model.VueType != "salle")
+                                    {
+                                        <div class="small">Salle @seance.NumSalle</div>
+                                    }
+                                    <a class="small no-print" asp-controller="Seances" asp-action="Edit" asp-route-id="@seance.SeanceId">Modifier</a>
+                                </div>
+                            }
+                        }
+                    </td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<div class="mt-4 pt-3 border-top">
+    <p class="mb-2"><strong>NB :</strong> l'appel se fera une demi heure avant le début de l'épreuve - se munir de la CIN, de la carte d'étudiant et de l'attestation d'inscription durant toutes les épreuves ; le retard de plus de 15min est inadmissible ; veillez respecter les consignes vestimentaires et coupe de cheveux.</p>
+    
+    <div class="row mt-4">
+        <div class="col-md-6"></div>
+        <div class="col-md-6 text-end">
+            <p class="mb-1">Fait à Fianarantsoa, le @DateTime.Now.ToString("dd/MM/yyyy")</p>
+            <p class="mb-1">Le chef de service scolarité RAKOTOARISOA Rindra helisoa Bakoliniaina</p>
+            <p class="mb-1">Pour mettre le tampon</p>
+        </div>
+    </div>
+</div>
+</div>
+
+@if (imprimer)
+{
+    <script>window.addEventListener('load', function () { window.print(); });</script>
+}

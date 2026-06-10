@@ -1,0 +1,19 @@
+@model GestionEmploiTemps.Models.Matiere
+
+@{
+    ViewData["Title"] = "Détails de la matière";
+}
+
+<h1>Détails de la matière</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Libellé</dt>
+    <dd class="col-sm-9">@Model.CodeMatiere</dd>
+    <dt class="col-sm-3">Nom complet</dt>
+    <dd class="col-sm-9">@Model.NomMatiere</dd>
+    <dt class="col-sm-3">Durée</dt>
+    <dd class="col-sm-9">@Model.DureeHeuresSemaine h/semaine</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.CodeMatiere" class="btn btn-primary">Modifier</a>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

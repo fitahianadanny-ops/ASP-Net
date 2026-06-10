@@ -1,0 +1,36 @@
+@model GestionEmploiTemps.Models.Classe
+
+@{
+    ViewData["Title"] = "Créer une classe";
+}
+
+<h1>Créer une classe</h1>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Parcours" class="form-label"></label>
+        <input asp-for="Parcours" class="form-control" />
+        <span asp-validation-for="Parcours" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Mention" class="form-label"></label>
+        <input asp-for="Mention" class="form-control" />
+        <span asp-validation-for="Mention" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Niveau" class="form-label"></label>
+        <input asp-for="Niveau" class="form-control" />
+        <span asp-validation-for="Niveau" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Cycle" class="form-label"></label>
+        <input asp-for="Cycle" class="form-control" />
+        <span asp-validation-for="Cycle" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

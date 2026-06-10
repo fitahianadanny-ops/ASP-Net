@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Gestion des emplois du temps";
+}
+
+<div class="row align-items-center mb-4 g-4">
+    <div class="col-lg-5 text-left">
+        <img src="~/images/emit.jpg" alt="EMIT" class="img-fluid" />
+        <p class="small text-muted mt-2 mb-0">EMIT — Andrainjato, Fianarantsoa</p>
+        
+    </div>
+    <div class="col-lg-7">
+        <h1 class="display-6 mb-2">Gestion des emplois du temps</h1>
+        <p class="lead text-muted mb-0">
+            Application de planification pour l' <strong>EMIT</strong> (École de Management et d'Innovation Technologique),
+            Université de Fianarantsoa <br>consultez les grilles, gérez les classes et les salles.
+        </p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-primary text-white">Emplois du temps</div>
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action" asp-controller="EmploiTemps" asp-action="ParClasse">Emploi du temps par classe</a>
+                <a class="list-group-item list-group-item-action" asp-controller="EmploiTemps" asp-action="ParProf">Emploi du temps par professeur</a>
+                <a class="list-group-item list-group-item-action" asp-controller="EmploiTemps" asp-action="ParSalle">Emploi du temps par salle</a>
+                <a class="list-group-item list-group-item-action" asp-controller="EmploiTemps" asp-action="VueGlobale">Vue globale</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-secondary text-white">Données de référence</div>
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action" asp-controller="Seances" asp-action="Index">Séances planifiées</a>
+                <a class="list-group-item list-group-item-action" asp-controller="Classes" asp-action="Index">Classes</a>
+                <a class="list-group-item list-group-item-action" asp-controller="Matieres" asp-action="Index">Matières</a>
+                <a class="list-group-item list-group-item-action" asp-controller="Profs" asp-action="Index">Professeurs</a>
+                <a class="list-group-item list-group-item-action" asp-controller="Salles" asp-action="Index">Salles</a>
+            </div>
+        </div>
+    </div>
+</div>

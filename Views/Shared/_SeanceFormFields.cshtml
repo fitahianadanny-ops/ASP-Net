@@ -1,0 +1,168 @@
+@model GestionEmploiTemps.Models.Seance
+@{
+    var creneauSelection = ViewData["CreneauHoraire"]?.ToString() ?? "";
+    var creneaux = ViewData["Creneaux"] as IEnumerable<SelectListItem> ?? [];
+    var profsJson = ViewData["ProfsParMatiereJson"]?.ToString() ?? "{}";
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Jour" class="form-label"></label>
+        <select asp-for="Jour" asp-items="ViewBag.Jour" class="form-select"></select>
+        <span asp-validation-for="Jour" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Créneau horaire</label>
+        <select name="creneauHoraire" id="creneauHoraire" class="form-select" required>
+            <option value="">— Choisir un créneau —</option>
+            @foreach (var c in creneaux)
+            {
+                if (c.Value == creneauSelection || c.Selected)
+                {
+                    <option value="@c.Value" selected="selected">@c.Text</option>
+                }
+                else
+                {
+                    <option value="@c.Value">@c.Text</option>
+                }
+            }
+        </select>
+        <div class="form-text">Début et fin de séance définis par le créneau.</div>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ClasseId" class="form-label"></label>
+    <select asp-for="ClasseId" asp-items="ViewBag.ClasseId" class="form-select" id="classeSelect"></select>
+    <span asp-validation-for="ClasseId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="CodeMatiere" class="form-label">Matière (libellé)</label>
+    <select asp-for="CodeMatiere" asp-items="ViewBag.CodeMatiere" class="form-select" id="matiereSelect"></select>
+    <span asp-validation-for="CodeMatiere" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="ProfId" class="form-label">Professeur</label>
+    <select asp-for="ProfId" asp-items="ViewBag.ProfId" class="form-select" id="profSelect"></select>
+    <div class="form-text">Liste filtrée selon la matière enseignée.</div>
+    <span asp-validation-for="ProfId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="NumSalle" class="form-label"></label>
+    <select asp-for="NumSalle" asp-items="ViewBag.NumSalle" class="form-select"></select>
+    <span asp-validation-for="NumSalle" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="TypeSeance" class="form-label"></label>
+    <select asp-for="TypeSeance" asp-items="ViewBag.TypeSeance" class="form-select" id="typeSeanceSelect"></select>
+    <span asp-validation-for="TypeSeance" class="text-danger"></span>
+</div>
+<div class="mb-3" id="conferenceBlock" style="display:none;">
+    <label asp-for="DescriptionConference" class="form-label"></label>
+    <textarea asp-for="DescriptionConference" class="form-control" rows="3" placeholder="Sujet, intervenant, public visé…"></textarea>
+    <span asp-validation-for="DescriptionConference" class="text-danger"></span>
+</div>
+<div class="mb-3" id="clubBlock" style="display:none;">
+    <label asp-for="NomAssociation" class="form-label"></label>
+    <input asp-for="NomAssociation" class="form-control" placeholder="Nom de l'association" />
+    <span asp-validation-for="NomAssociation" class="text-danger"></span>
+</div>
+
+<script>
+    (function () {
+        const profsParMatiere = @Html.Raw(profsJson);
+        const matiereSelect = document.getElementById('matiereSelect');
+        const profSelect = document.getElementById('profSelect');
+        const classeSelect = document.getElementById('classeSelect');
+        const typeSelect = document.getElementById('typeSeanceSelect');
+        const conferenceBlock = document.getElementById('conferenceBlock');
+        const clubBlock = document.getElementById('clubBlock');
+        const conferenceType = @((int)GestionEmploiTemps.Models.SeanceType.Conference);
+        const clubType = @((int)GestionEmploiTemps.Models.SeanceType.Club);
+
+        function remplirProfs(codeMatiere, profIdConserve) {
+            const liste = profsParMatiere[codeMatiere] || [];
+            profSelect.innerHTML = '';
+            if (liste.length === 0) {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = '— Aucun professeur pour cette matière —';
+                profSelect.appendChild(opt);
+                return;
+            }
+            liste.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.profId;
+                opt.textContent = p.nomProf;
+                if (profIdConserve && String(p.profId) === String(profIdConserve)) {
+                    opt.selected = true;
+                }
+                profSelect.appendChild(opt);
+            });
+            if (!profIdConserve && liste.length === 1) {
+                profSelect.value = liste[0].profId;
+            }
+        }
+
+        async function filtrerMatieres() {
+            const classeId = classeSelect.value;
+            if (!classeId) return;
+            const resp = await fetch(`/Seances/MatieresParClasse?classeId=${classeId}`);
+            const codes = await resp.json();
+            const valeurActuelle = matiereSelect.value;
+            [...matiereSelect.options].forEach((opt, i) => {
+                if (i === 0) return;
+                opt.hidden = codes.length > 0 && !codes.includes(opt.value);
+            });
+            if (codes.length > 0 && valeurActuelle && !codes.includes(valeurActuelle)) {
+                matiereSelect.value = codes[0];
+            }
+            remplirProfs(matiereSelect.value, profSelect.value);
+        }
+
+        function toggleTypeFields() {
+            const typeValue = parseInt(typeSelect.value, 10);
+            conferenceBlock.style.display = typeValue === conferenceType ? 'block' : 'none';
+            clubBlock.style.display = typeValue === clubType ? 'block' : 'none';
+            
+            // Handle field visibility based on type
+            const classeField = document.querySelector('label[asp-for="ClasseId"]').parentElement;
+            const matiereField = document.querySelector('label[asp-for="CodeMatiere"]').parentElement;
+            const profField = document.querySelector('label[asp-for="ProfId"]').parentElement;
+            
+            if (typeValue === clubType) {
+                // For club: only salle and jour should be selectable
+                classeField.style.display = 'none';
+                matiereField.style.display = 'none';
+                profField.style.display = 'none';
+                
+                // Set default values for hidden fields
+                if (classeSelect.options.length > 0) classeSelect.selectedIndex = 0;
+                if (matiereSelect.options.length > 0) matiereSelect.selectedIndex = 0;
+                if (profSelect.options.length > 0) profSelect.selectedIndex = 0;
+            } else {
+                classeField.style.display = 'block';
+                matiereField.style.display = 'block';
+                profField.style.display = 'block';
+            }
+            
+            if (typeValue === conferenceType) {
+                // For conference: auto-select first prof and matiere
+                if (matiereSelect.options.length > 1) {
+                    matiereSelect.selectedIndex = 1;
+                    remplirProfs(matiereSelect.value);
+                }
+            }
+        }
+
+        matiereSelect?.addEventListener('change', () => remplirProfs(matiereSelect.value));
+        classeSelect?.addEventListener('change', filtrerMatieres);
+        typeSelect?.addEventListener('change', toggleTypeFields);
+
+        if (matiereSelect?.value) remplirProfs(matiereSelect.value, profSelect.value);
+        filtrerMatieres();
+        toggleTypeFields();
+    })();
+</script>

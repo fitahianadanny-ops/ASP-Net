@@ -1,0 +1,19 @@
+@model GestionEmploiTemps.Models.Salle
+
+@{
+    ViewData["Title"] = "Détails de la salle";
+}
+
+<h1>Détails de la salle</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">N° salle</dt>
+    <dd class="col-sm-9">@Model.NumSalle</dd>
+    <dt class="col-sm-3">Bâtiment</dt>
+    <dd class="col-sm-9">@Model.Batiment</dd>
+    <dt class="col-sm-3">Étage</dt>
+    <dd class="col-sm-9">@Model.NumEtage</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.NumSalle" class="btn btn-primary">Modifier</a>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

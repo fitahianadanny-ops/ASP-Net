@@ -1,0 +1,30 @@
+@model GestionEmploiTemps.Models.Seance
+
+@{
+    ViewData["Title"] = "Détails de la séance";
+}
+
+<h1>Détails de la séance</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Jour</dt>
+    <dd class="col-sm-9">@HorairesHelper.JourLabel(Model.Jour)</dd>
+    <dt class="col-sm-3">Horaire</dt>
+    <dd class="col-sm-9">@HorairesHelper.FormatPlage(Model.HeureDebut, Model.HeureFin)</dd>
+    <dt class="col-sm-3">Type</dt>
+    <dd class="col-sm-9">@HorairesHelper.SeanceTypeLabel(Model.TypeSeance)</dd>
+    <dt class="col-sm-3">Classe</dt>
+    <dd class="col-sm-9">@HorairesHelper.ClasseLabel(Model.Classe)</dd>
+    <dt class="col-sm-3">Matière</dt>
+    <dd class="col-sm-9">@Model.Matiere?.CodeMatiere — @Model.Matiere?.NomMatiere</dd>
+    <dt class="col-sm-3">Professeur</dt>
+    <dd class="col-sm-9">@Model.Prof?.NomProf</dd>
+    <dt class="col-sm-3">Salle</dt>
+    <dd class="col-sm-9">@HorairesHelper.SalleLabel(Model.Salle)</dd>
+</dl>
+
+<div>
+    <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@Model.SeanceId">Modifier</a>
+    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model.SeanceId">Supprimer</a>
+    <a class="btn btn-outline-primary" asp-action="Index">Retour à la liste</a>
+</div>

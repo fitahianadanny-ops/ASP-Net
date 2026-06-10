@@ -1,0 +1,19 @@
+@model GestionEmploiTemps.Models.Prof
+
+@{
+    ViewData["Title"] = "Détails du professeur";
+}
+
+<h1>Détails du professeur</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Nom</dt>
+    <dd class="col-sm-9">@Model.NomProf</dd>
+    <dt class="col-sm-3">Matière</dt>
+    <dd class="col-sm-9">@Model.Matiere</dd>
+    <dt class="col-sm-3">Téléphone</dt>
+    <dd class="col-sm-9">@Model.Tel</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.ProfId" class="btn btn-primary">Modifier</a>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

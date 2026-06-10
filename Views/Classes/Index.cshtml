@@ -1,0 +1,36 @@
+@model IEnumerable<GestionEmploiTemps.Models.Classe>
+
+@{
+    ViewData["Title"] = "Classes";
+}
+
+<h1>Classes</h1>
+<p>
+    <a class="btn btn-primary" asp-action="Create">Nouvelle classe</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Parcours</th>
+            <th>Mention</th>
+            <th>Niveau</th>
+            <th>Cycle</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Parcours</td>
+            <td>@item.Mention</td>
+            <td>@item.Niveau</td>
+            <td>@item.Cycle</td>
+            <td class="text-nowrap">
+                <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@item.ClasseId">Modifier</a>
+                <a class="btn btn-sm btn-outline-primary" asp-action="Matieres" asp-route-id="@item.ClasseId">Matières</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

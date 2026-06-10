@@ -1,0 +1,32 @@
+@model GestionEmploiTemps.Models.Prof
+
+@{
+    ViewData["Title"] = "Modifier un professeur";
+}
+
+<h1>Modifier un professeur</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="ProfId" />
+    <div class="mb-3">
+        <label asp-for="NomProf" class="form-label"></label>
+        <input asp-for="NomProf" class="form-control" />
+        <span asp-validation-for="NomProf" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Matiere" class="form-label"></label>
+        <select asp-for="Matiere" asp-items="ViewBag.Matiere" class="form-select"></select>
+        <span asp-validation-for="Matiere" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Tel" class="form-label"></label>
+        <input asp-for="Tel" class="form-control" />
+        <span asp-validation-for="Tel" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

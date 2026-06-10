@@ -1,0 +1,31 @@
+@model GestionEmploiTemps.Models.Salle
+
+@{
+    ViewData["Title"] = "Modifier une salle";
+}
+
+<h1>Modifier une salle</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="NumSalle" />
+    <div class="mb-3">
+        <label asp-for="NumSalle" class="form-label"></label>
+        <input asp-for="NumSalle" class="form-control" disabled />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Batiment" class="form-label"></label>
+        <input asp-for="Batiment" class="form-control" maxlength="1" style="max-width: 5rem;" />
+        <span asp-validation-for="Batiment" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="NumEtage" class="form-label"></label>
+        <input asp-for="NumEtage" class="form-control" type="number" min="0" max="99" />
+        <span asp-validation-for="NumEtage" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

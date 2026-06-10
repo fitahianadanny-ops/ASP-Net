@@ -1,0 +1,33 @@
+@model IEnumerable<GestionEmploiTemps.Models.Matiere>
+
+@{
+    ViewData["Title"] = "Matières";
+}
+
+<h1>Matières</h1>
+<p>
+    <a class="btn btn-primary" asp-action="Create">Nouvelle matière</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Libellé</th>
+            <th>Nom complet</th>
+            <th>Heures/semaine</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td><strong>@item.CodeMatiere</strong></td>
+            <td>@item.NomMatiere</td>
+            <td>@item.DureeHeuresSemaine h</td>
+            <td>
+                <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@item.CodeMatiere">Modifier</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

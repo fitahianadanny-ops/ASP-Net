@@ -1,0 +1,31 @@
+@model GestionEmploiTemps.Models.Matiere
+
+@{
+    ViewData["Title"] = "Modifier une matière";
+}
+
+<h1>Modifier une matière</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="CodeMatiere" />
+    <div class="mb-3">
+        <label asp-for="CodeMatiere" class="form-label"></label>
+        <input asp-for="CodeMatiere" class="form-control" disabled />
+    </div>
+    <div class="mb-3">
+        <label asp-for="NomMatiere" class="form-label"></label>
+        <input asp-for="NomMatiere" class="form-control" />
+        <span asp-validation-for="NomMatiere" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DureeHeuresSemaine" class="form-label"></label>
+        <input asp-for="DureeHeuresSemaine" class="form-control" type="number" step="0.5" min="0.5" max="40" />
+        <span asp-validation-for="DureeHeuresSemaine" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

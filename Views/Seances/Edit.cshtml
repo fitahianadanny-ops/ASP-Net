@@ -1,0 +1,18 @@
+@model GestionEmploiTemps.Models.Seance
+
+@{
+    ViewData["Title"] = "Modifier une séance";
+}
+
+<h1>Modifier une séance</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="SeanceId" />
+    <partial name="_SeanceFormFields" model="Model" />
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

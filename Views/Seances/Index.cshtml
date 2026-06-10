@@ -1,0 +1,51 @@
+@model IEnumerable<GestionEmploiTemps.Models.Seance>
+
+@{
+    ViewData["Title"] = "Séances";
+}
+
+<h1>Séances planifiées</h1>
+<p class="text-muted">Consultez et modifiez les cours, examens, conférences et activités club.</p>
+<p>
+    <a class="btn btn-primary" asp-action="Create">Nouvelle séance</a>
+    <a class="btn btn-outline-secondary" asp-controller="EmploiTemps" asp-action="VueGlobale">Voir la grille</a>
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Aucune séance planifiée.</div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Jour</th>
+                <th>Horaire</th>
+                <th>Classe</th>
+                <th>Type</th>
+                <th>Matière</th>
+                <th>Professeur</th>
+                <th>Salle</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@HorairesHelper.JourLabel(item.Jour)</td>
+                <td>@HorairesHelper.FormatPlage(item.HeureDebut, item.HeureFin)</td>
+                <td>@HorairesHelper.ClasseLabel(item.Classe)</td>
+                <td>@HorairesHelper.SeanceTypeLabel(item.TypeSeance)</td>
+                <td>@item.Matiere?.CodeMatiere</td>
+                <td>@item.Prof?.NomProf</td>
+                <td>@HorairesHelper.SalleLabel(item.Salle)</td>
+                <td>
+                    <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@item.SeanceId">Modifier</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

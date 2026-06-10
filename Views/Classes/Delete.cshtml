@@ -1,0 +1,30 @@
+@model GestionEmploiTemps.Models.Classe
+
+@{
+    ViewData["Title"] = "Supprimer une classe";
+}
+
+<h1>Supprimer une classe</h1>
+
+<h4>Êtes-vous sûr de vouloir supprimer cette classe ?</h4>
+<div class="mb-3">
+    <dl class="row">
+        <dt class="col-sm-2">Parcours</dt>
+        <dd class="col-sm-10">@Model.Parcours</dd>
+
+        <dt class="col-sm-2">Mention</dt>
+        <dd class="col-sm-10">@Model.Mention</dd>
+
+        <dt class="col-sm-2">Niveau</dt>
+        <dd class="col-sm-10">@Model.Niveau</dd>
+
+        <dt class="col-sm-2">Cycle</dt>
+        <dd class="col-sm-10">@Model.Cycle</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="ClasseId" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

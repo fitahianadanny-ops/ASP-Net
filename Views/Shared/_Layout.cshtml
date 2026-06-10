@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GestionEmploiTemps</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/GestionEmploiTemps.styles.css" asp-append-version="true" />
+</head>
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+
+    string NavClass(string ctrl, params string[] actions) =>
+        string.Equals(controller, ctrl, StringComparison.OrdinalIgnoreCase) &&
+        (actions.Length == 0 || actions.Any(a => string.Equals(action, a, StringComparison.OrdinalIgnoreCase)))
+            ? "sidebar-link active"
+            : "sidebar-link";
+}
+<body class="app-body">
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <a asp-controller="Home" asp-action="Index" class="sidebar-brand-link">
+                    <span class="sidebar-brand-icon">📅</span>
+                    <span class="sidebar-brand-text">GestionEmploiTemps</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <span class="sidebar-section-title">Principal</span>
+                    <a class="@NavClass("Home", "Index")" asp-controller="Home" asp-action="Index">Accueil</a>
+                    <a class="@NavClass("Seances")" asp-controller="Seances" asp-action="Index">Séances</a>
+                </div>
+
+                <div class="sidebar-section">
+                    <span class="sidebar-section-title">Emplois du temps</span>
+                    <a class="@NavClass("EmploiTemps", "ParClasse")" asp-controller="EmploiTemps" asp-action="ParClasse">Par classe</a>
+                    <a class="@NavClass("EmploiTemps", "ParProf")" asp-controller="EmploiTemps" asp-action="ParProf">Par professeur</a>
+                    <a class="@NavClass("EmploiTemps", "ParSalle")" asp-controller="EmploiTemps" asp-action="ParSalle">Par salle</a>
+                    <a class="@NavClass("EmploiTemps", "VueGlobale")" asp-controller="EmploiTemps" asp-action="VueGlobale">Vue globale</a>
+                </div>
+
+                <div class="sidebar-section">
+                    <span class="sidebar-section-title">Données</span>
+                    <a class="@NavClass("Classes")" asp-controller="Classes" asp-action="Index">Classes</a>
+                    <a class="@NavClass("Matieres")" asp-controller="Matieres" asp-action="Index">Matières</a>
+                    <a class="@NavClass("Profs")" asp-controller="Profs" asp-action="Index">Professeurs</a>
+                    <a class="@NavClass("Salles")" asp-controller="Salles" asp-action="Index">Salles</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <small>&copy; 2026 GestionEmploiTemps</small>
+            </div>
+        </aside>
+
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <button class="btn btn-sidebar-toggle" type="button" id="sidebarToggle" aria-label="Ouvrir le menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="app-topbar-title">@ViewData["Title"]</div>
+            </header>
+
+            <main class="app-content" role="main">
+                <div class="content-panel">
+                    @RenderBody()
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

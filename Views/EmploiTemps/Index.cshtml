@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Emplois du temps";
+}
+
+<h1>Emplois du temps</h1>
+<p class="text-muted">Consultez et imprimez les plannings par classe, professeur ou salle.</p>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Par classe</h5>
+                <p class="card-text">Afficher l'emploi du temps d'une classe (parcours, mention, niveau).</p>
+                <a class="btn btn-primary" asp-action="ParClasse">Consulter</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Par professeur</h5>
+                <p class="card-text">Voir les créneaux assignés à un enseignant.</p>
+                <a class="btn btn-primary" asp-action="ParProf">Consulter</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Par salle</h5>
+                <p class="card-text">Vérifier l'occupation des salles par créneau.</p>
+                <a class="btn btn-primary" asp-action="ParSalle">Consulter</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Vue globale</h5>
+                <p class="card-text">Grille hebdomadaire de toutes les séances planifiées.</p>
+                <a class="btn btn-outline-primary" asp-action="VueGlobale">Afficher</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Tous les examens</h5>
+                <p class="card-text">Vue globale de tous les examens planifiés.</p>
+                <a class="btn btn-outline-success" asp-action="ParExamen">Afficher</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Examens par classe</h5>
+                <p class="card-text">Voir les examens planifiés pour une classe spécifique.</p>
+                <a class="btn btn-success" asp-action="ParExamenClasse">Consulter</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a class="btn btn-secondary" asp-controller="Seances" asp-action="Index">Liste des séances</a>
+</div>
